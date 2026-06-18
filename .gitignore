@@ -1,1 +1,8 @@
 .claude/
+__pycache__/
+*.pyc
+checkpoints/
+*.npz
+*.egg-info/
+.venv/
+prism_run/

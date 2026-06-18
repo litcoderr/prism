@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prism-video"
+version = "0.1.0"
+description = "PRISM — Predictive Recomposition via Semantic Latent Decomposition for view-invariant video representation learning"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2",
+    "transformers>=4.50",
+    "safetensors>=0.4",
+    "av>=12.0",            # PyAV — video decoding
+    "pillow>=10.0",
+    "numpy>=1.24",
+    "tqdm>=4.66",
+    "openai>=1.0",         # composer client (talks to a vLLM server)
+]
+
+[project.optional-dependencies]
+serve = ["vllm>=0.6"]      # only needed to host the recomposition LLM
+
+[tool.setuptools.packages.find]
+include = ["prism*"]
