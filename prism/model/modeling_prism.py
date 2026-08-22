@@ -40,6 +40,10 @@ logger = logging.getLogger(__name__)
 from .configuration_prism import PRISMConfig
 from .ema import make_ema_copy, sync_ema_from_online, update_ema
 from .encoder import DecompositionalEncoder
+# Unused here, but kept as a direct import: when this file is served as Hub remote
+# code, transformers ships only the relative imports named in *this* module, so
+# ``layers`` (used by encoder/predictor) has to be visible from here.
+from .layers import QFormerBlock, TemporalBlock  # noqa: F401
 from .predictor import CompositionalPredictor
 
 
@@ -142,6 +146,23 @@ def _apply_shift(
 
 
 # ---------------------------------------------------------------------------
+# Checkpoint resolution (local directory or Hugging Face Hub repo)
+# ---------------------------------------------------------------------------
+_WEIGHTS_NAME = "model.safetensors"
+_HUB_KWARGS = ("revision", "cache_dir", "token", "force_download", "local_files_only", "proxies")
+
+
+def _resolve_weights(path_or_repo: str, **hub_kwargs) -> str:
+    """Path to the checkpoint's weights: a local directory, else a Hub repo id."""
+    local = Path(path_or_repo) / _WEIGHTS_NAME
+    if local.is_file():
+        return str(local)
+    from huggingface_hub import hf_hub_download
+
+    return hf_hub_download(repo_id=str(path_or_repo), filename=_WEIGHTS_NAME, **hub_kwargs)
+
+
+# ---------------------------------------------------------------------------
 # Model
 # ---------------------------------------------------------------------------
 class PRISMModel(PreTrainedModel):
@@ -208,7 +229,7 @@ class PRISMModel(PreTrainedModel):
 
     @classmethod
     def from_pretrained(cls, pretrained_model_name_or_path, *model_args, **kwargs):
-        """Load a weights-only PRISM checkpoint from a local directory.
+        """Load a weights-only PRISM checkpoint from a local directory or the Hub.
 
         The frozen vision / text backbones are not stored in the checkpoint;
         they are rebuilt from the Hub in ``__init__``. Only the trained weights
@@ -218,13 +239,14 @@ class PRISMModel(PreTrainedModel):
         """
         from safetensors.torch import load_file
 
+        hub_kwargs = {k: kwargs.pop(k) for k in _HUB_KWARGS if kwargs.get(k) is not None}
         config = kwargs.pop("config", None)
         if not isinstance(config, PRISMConfig):
-            config = PRISMConfig.from_pretrained(pretrained_model_name_or_path)
+            config = PRISMConfig.from_pretrained(pretrained_model_name_or_path, **hub_kwargs)
         dtype = kwargs.pop("torch_dtype", None) or kwargs.pop("dtype", None)
 
         model = cls(config)  # backbones materialized from the Hub
-        state = load_file(str(Path(pretrained_model_name_or_path) / "model.safetensors"))
+        state = load_file(_resolve_weights(pretrained_model_name_or_path, **hub_kwargs))
         missing, unexpected = model.load_state_dict(state, strict=False)
         bad_missing = [m for m in missing if not m.startswith(("vision_model.", "text_model."))]
         if bad_missing:
