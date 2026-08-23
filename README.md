@@ -26,15 +26,17 @@ supervision, which stays semantically valid beyond the co-occurrences observed i
 
 <div align="center">
 
-<sub><b>Demo video coming soon</b></sub>
+[![PRISM demo](blobs/prism_demo.gif)][demo]
+
+<sub>[**Watch the full 2-minute demo**][demo] on the project page</sub>
 
 </div>
 
-<!-- TODO(video): drop the .mp4 into any GitHub issue or PR comment, copy the
-     https://github.com/user-attachments/assets/... URL it hands back, and paste it as a
-     bare URL on its own line just above. GitHub renders it as an inline player.
-     For pages that do not auto-embed (HF model card, project page) use instead:
-     <video src="..." controls width="88%" poster="blobs/teaser.png"></video> -->
+<!-- TODO(video): GitHub will not play an externally hosted .mp4 in a README (its CSP
+     media-src allows only GitHub hosts, and the markdown sanitizer strips <video>).
+     For a real inline player, drop static/videos/prism_demo.mp4 into any GitHub issue or
+     PR comment, copy the https://github.com/user-attachments/assets/... URL it hands
+     back, and paste it as a bare URL on its own line in place of the GIF above. -->
 
 ## Results
 
@@ -201,11 +203,12 @@ datasets keep theirs.
 
 <!-- ─────────────────────────────────────────────────────────────────────────────
      Links. Everything above is reference-style, so swap a URL here and it
-     updates everywhere. `paper` and `project` are placeholders until they exist.
+     updates everywhere. `paper` is a placeholder until it exists.
      ───────────────────────────────────────────────────────────────────────── -->
 
 [paper]:   https://github.com/litcoderr/prism
-[project]: https://github.com/litcoderr/prism
+[project]: https://litcoderr.github.io/prism_page/
+[demo]:    https://litcoderr.github.io/prism_page/#demo
 [hf]:      https://huggingface.co/litcoderr/prism
 [code]:    https://github.com/litcoderr/prism
 
