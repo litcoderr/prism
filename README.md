@@ -203,10 +203,10 @@ datasets keep theirs.
 
 <!-- ─────────────────────────────────────────────────────────────────────────────
      Links. Everything above is reference-style, so swap a URL here and it
-     updates everywhere. `paper` is a placeholder until it exists.
+     updates everywhere.
      ───────────────────────────────────────────────────────────────────────── -->
 
-[paper]:   https://github.com/litcoderr/prism
+[paper]:   https://arxiv.org/abs/2608.30388
 [project]: https://litcoderr.github.io/prism_page/
 [demo]:    https://litcoderr.github.io/prism_page/#demo
 [hf]:      https://huggingface.co/litcoderr/prism
